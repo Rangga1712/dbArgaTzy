@@ -1,0 +1,58 @@
+Buat animasi "AMBACITY", TOTAL DURASI TEPAT 35 DETIK (tidak boleh lebih). 16:9, 1920x1080, 30fps (1050 frame). Output mp4 H.264 + audio AAC.
+
+GAYA VISUAL
+- Stick-figure doodle: garis hitam tebal 6px di atas background berwarna datar (tanpa gradasi).
+- Palet: kota = biru malam #14213D, hutan = hijau gelap #12372A, twist = oranye hangat #F4A261, aksen mata Ambawowo = putih #FFFFFF menyala.
+- Kepala bulat polos dengan ekspresi sederhana (mata titik, mulut garis). Tidak ada teks di dalam gambar kecuali judul akhir.
+- Subtitle Indonesia putih dengan outline hitam, di bawah layar, font sans-serif tebal, maks 1 baris, muncul tepat saat suara mulai.
+- Transisi antar scene: cut cepat (0.1 detik), tanpa fade, kecuali scene 6 ke judul.
+
+KARAKTER
+- Bimo: anak 8 tahun, kepala agak besar, rambut satu helai.
+- Ibu Bimo: rambut digulung.
+- Ambawowo: tinggi 2x orang biasa, topi lebar, mata putih menyala, badan kurus. Di scene 5 memakai celemek putih dan topi koki.
+- Anak-anak lain: 4 stick-figure kecil dengan variasi kepala.
+
+SUARA (ElevenLabs API, key dari env ELEVENLABS_API_KEY, model eleven_multilingual_v2, bahasa Indonesia)
+- Narator: pria dalam, tenang, gaya dongeng horor ringan. stability 0.6, style 0.3
+- Ibu: wanita lembut tapi tegas. stability 0.5, style 0.3
+- Bimo: anak polos. stability 0.4, style 0.5
+- Ambawowo: berat, serak, mengancam; di scene 5 berubah hangat dan canggung. stability 0.3, style 0.7
+- Satu file mp3 per baris dialog di /audio. Ukur durasi tiap mp3, lalu sesuaikan durasi scene agar total tetap 35 detik. Jika dialog melebihi slot, percepat speed ElevenLabs (maks 1.15) atau potong kata, jangan perpanjang video.
+- Musik latar instrumental pelan (volume 15%), sfx 60%, dialog 100%.
+
+TIMELINE
+[0.0-5.0] SCENE 1: Amba City malam
+Visual: kota stick-figure, rumah berbaris, bulan besar. Zoom pelan ke 3 jendela, tiap jendela tampak warga memasang sabuk di tempat tidur lalu tidur.
+Narator (mulai 0.5s): "Di Amba City, semua warga tidur memakai sabuk pengaman."
+SFX: klik sabuk x3, jangkrik pelan.
+
+[5.0-10.0] SCENE 2: Legenda
+Visual: kamar Bimo. Ibu duduk di tepi kasur. Di jendela muncul siluet Ambawowo (mata putih menyala). Bimo gemetar, selimut naik sampai hidung.
+Ibu: "Kalau tidak pakai sabuk, Ambawowo akan menculikmu ke hutan."
+SFX: petir kecil saat siluet muncul. Musik naik tegang.
+
+[10.0-16.0] SCENE 3: Pelanggaran
+Visual: Bimo sendirian, kepanasan (garis uap), melepas sabuk, tertidur. Jangkrik berhenti, tirai berkibar. Ambawowo masuk pelan lewat jendela, memasukkan Bimo ke karung. Screen shake 0.3 detik saat karung diangkat.
+Bimo (13.5s): "Hmmpph!" (teredam)
+SFX: klik sabuk lepas, jangkrik berhenti mendadak, angin, langkah kaki berat.
+
+[16.0-21.0] SCENE 4: Hutan
+Visual: background hijau gelap, pohon bengkok. Karung dibuka, Bimo melihat 4 anak duduk berjajar di meja panjang. Bimo menggigil.
+Bimo: "A-aku mau dimasak, ya?"
+SFX: burung hantu, api unggun. Musik paling tegang di sini.
+
+[21.0-30.0] SCENE 5: PLOT TWIST
+Visual: layar flash putih 0.2 detik, background berubah oranye hangat. Ambawowo memakai celemek dan topi koki, menyalakan kompor, mengaduk wajan. Menyajikan piring besar berlabel "MBG". Anak-anak melongo, Bimo menyuap satu sendok, mata berbinar. Ambawowo menangis terharu (air mata besar).
+Ambawowo (21.5s, malu-malu): "Maaf ya, Nak. Om nyulik kalian cuma mau masakin makanan spesial... namanya MBG."
+Bimo (27s): "Enak banget!"
+SFX: record scratch saat flash, wajan berdesis, musik berubah jadi ceria.
+
+[30.0-35.0] SCENE 6: Ending
+Visual: potongan cepat Ambawowo menidurkan anak-anak kembali (tanpa sabuk). Terakhir Bimo di kasur kedip ke kamera dengan sabuk terlepas. Cut ke layar hitam, judul "AMBACITY" putih besar muncul di 33.5s sampai 35.0s.
+Narator (30.3s): "Warga tetap pakai sabuk... tapi anak-anak diam-diam menunggu Ambawowo."
+SFX: klik kedip, musik ceria berhenti di 33.5s.
+
+OUTPUT
+- Folder: /audio (mp3 per dialog), /frames, /output/ambacity.mp4
+- Setelah render, verifikasi dengan ffprobe bahwa durasi = 35.0 detik, lalu tampilkan struktur file dan perintah render ulang.
