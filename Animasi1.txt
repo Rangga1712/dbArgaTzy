@@ -1,58 +1,87 @@
-Buat animasi "AMBACITY", TOTAL DURASI TEPAT 35 DETIK (tidak boleh lebih). 16:9, 1920x1080, 30fps (1050 frame). Output mp4 H.264 + audio AAC.
+Buat animasi 3D bergaya Roblox berjudul "BOOLCITY". TOTAL DURASI TEPAT 45 DETIK (tidak boleh lebih). 16:9, 1920x1080, 30fps (1350 frame). Output mp4 H.264 + audio AAC.
 
 GAYA VISUAL
-- Stick-figure doodle: garis hitam tebal 6px di atas background berwarna datar (tanpa gradasi).
-- Palet: kota = biru malam #14213D, hutan = hijau gelap #12372A, twist = oranye hangat #F4A261, aksen mata Ambawowo = putih #FFFFFF menyala.
-- Kepala bulat polos dengan ekspresi sederhana (mata titik, mulut garis). Tidak ada teks di dalam gambar kecuali judul akhir.
-- Subtitle Indonesia putih dengan outline hitam, di bawah layar, font sans-serif tebal, maks 1 baris, muncul tepat saat suara mulai.
-- Transisi antar scene: cut cepat (0.1 detik), tanpa fade, kecuali scene 6 ke judul.
+- Karakter blocky ala avatar Roblox: kepala kotak, badan kotak, lengan dan kaki kotak, wajah kartun ekspresif. Material plastik matte, sudut sedikit membulat.
+- Dunia ala map Roblox: rumah kotak berwarna, pohon blocky, jalan datar, langit dan bulan sederhana.
+- Palet: kota malam = biru tua #14213D, hutan = hijau gelap #12372A, scene twist = oranye hangat #F4A261.
+- Pencahayaan low-poly, bayangan lembut. Kamera sinematik: zoom pelan, dolly, dutch angle saat tegang, close-up wajah saat emosi.
+- Subtitle BAHASA INDONESIA putih dengan outline hitam di bawah layar, 1 baris, sinkron dengan suara (narasi dan semua dialog, termasuk Ambawowo). Nama pembicara tidak ditampilkan.
+- Transisi: cut cepat 0.1 detik, flash putih 0.2 detik di twist.
 
 KARAKTER
-- Bimo: anak 8 tahun, kepala agak besar, rambut satu helai.
-- Ibu Bimo: rambut digulung.
-- Ambawowo: tinggi 2x orang biasa, topi lebar, mata putih menyala, badan kurus. Di scene 5 memakai celemek putih dan topi koki.
-- Anak-anak lain: 4 stick-figure kecil dengan variasi kepala.
+- Bimo: anak 8 tahun, kaos biru, rambut hitam pendek.
+- Ibu: rambut digulung, baju merah muda.
+- Ayah: kumis, piyama hijau, suka bercanda.
+- Pak RT: topi RT, kumis tebal, bicara lewat toa.
+- Rani dan Dito: dua anak lain yang diculik lebih dulu (Rani baju kuning, Dito baju oranye). Ada 2 anak tambahan tanpa dialog.
+- Ambawowo: avatar sangat tinggi (2x lipat), kurus, topi lebar hitam, mata putih menyala, jubah gelap. Di twist memakai celemek putih dan topi koki.
 
-SUARA (ElevenLabs API, key dari env ELEVENLABS_API_KEY, model eleven_multilingual_v2, bahasa Indonesia)
-- Narator: pria dalam, tenang, gaya dongeng horor ringan. stability 0.6, style 0.3
+SUARA (ElevenLabs API, key : sk_9ba4e57c818c2464fc7337a4babddfec5e9a7bad1357bc33)
+- Narator: pria dalam, tenang, gaya dongeng horor ringan, bahasa Indonesia, tempo cepat tapi jelas. stability 0.6, style 0.3
 - Ibu: wanita lembut tapi tegas. stability 0.5, style 0.3
+- Ayah: pria santai, bercanda. stability 0.4, style 0.4
+- Pak RT: pria tua, suara toa menggema. stability 0.5, style 0.5
 - Bimo: anak polos. stability 0.4, style 0.5
-- Ambawowo: berat, serak, mengancam; di scene 5 berubah hangat dan canggung. stability 0.3, style 0.7
-- Satu file mp3 per baris dialog di /audio. Ukur durasi tiap mp3, lalu sesuaikan durasi scene agar total tetap 35 detik. Jika dialog melebihi slot, percepat speed ElevenLabs (maks 1.15) atau potong kata, jangan perpanjang video.
-- Musik latar instrumental pelan (volume 15%), sfx 60%, dialog 100%.
+- Rani: anak perempuan cerewet. Dito: anak laki-laki gugup. stability 0.4, style 0.5
+- Ambawowo: suara berat, serak, mengancam. ATURAN KHUSUS: dia HANYA boleh mengucapkan satu kata "Ambatukam" (teks TTS hanya berisi "Ambatukam", dengan variasi tanda baca seperti "Ambatukam.", "Ambatukam...", "Ambatukam!", "Ambatukam, Ambatukam..."). Tidak boleh ada kata lain di audionya. Emosi dibedakan lewat nada: mengancam, malu-malu, terharu. stability 0.3, style 0.7
+- Satu file mp3 per baris di /audio. Ukur durasi tiap mp3 lalu sesuaikan scene agar total tetap 45 detik. Kalau melebihi slot, naikkan speed (maks 1.15) atau potong kata, jangan perpanjang video.
+- Musik latar instrumental 15%, sfx 60%, suara 100%. Ducking musik otomatis saat ada suara.
 
 TIMELINE
-[0.0-5.0] SCENE 1: Amba City malam
-Visual: kota stick-figure, rumah berbaris, bulan besar. Zoom pelan ke 3 jendela, tiap jendela tampak warga memasang sabuk di tempat tidur lalu tidur.
-Narator (mulai 0.5s): "Di Amba City, semua warga tidur memakai sabuk pengaman."
-SFX: klik sabuk x3, jangkrik pelan.
 
-[5.0-10.0] SCENE 2: Legenda
-Visual: kamar Bimo. Ibu duduk di tepi kasur. Di jendela muncul siluet Ambawowo (mata putih menyala). Bimo gemetar, selimut naik sampai hidung.
-Ibu: "Kalau tidak pakai sabuk, Ambawowo akan menculikmu ke hutan."
-SFX: petir kecil saat siluet muncul. Musik naik tegang.
+[0.0-6.0] SCENE 1: BoolCity malam
+Visual: kamera melayang di atas kota blocky, papan neon besar "BOOLCITY", bulan besar, lampu jendela menyala satu per satu. Turun ke jalan, Pak RT berkeliling membawa toa.
+Narator (0.3s): "Di BoolCity, ada satu aturan sakral yang tidak boleh dilanggar siapa pun."
+Pak RT (3.8s, lewat toa): "Perhatian, warga! Sudah malam, pasang sabuk pengamannya!"
+SFX: jangkrik, dengung toa.
 
-[10.0-16.0] SCENE 3: Pelanggaran
-Visual: Bimo sendirian, kepanasan (garis uap), melepas sabuk, tertidur. Jangkrik berhenti, tirai berkibar. Ambawowo masuk pelan lewat jendela, memasukkan Bimo ke karung. Screen shake 0.3 detik saat karung diangkat.
-Bimo (13.5s): "Hmmpph!" (teredam)
-SFX: klik sabuk lepas, jangkrik berhenti mendadak, angin, langkah kaki berat.
+[6.0-12.0] SCENE 2: Rutinitas warga
+Visual: potongan cepat 3 rumah. Warga memasang sabuk di kasur, bunyi klik, lalu tidur. Di rumah Bimo, Ayah sambil pasang sabuk melempar candaan.
+Narator (6.2s): "Setiap malam, seluruh warga tidur dengan sabuk pengaman terpasang."
+Ayah (9.0s): "Klik! Ayah sudah siap terbang!"
+Ibu (10.5s): "Ayah, jangan bercanda terus."
+SFX: klik sabuk x3, tawa kecil.
 
-[16.0-21.0] SCENE 4: Hutan
-Visual: background hijau gelap, pohon bengkok. Karung dibuka, Bimo melihat 4 anak duduk berjajar di meja panjang. Bimo menggigil.
-Bimo: "A-aku mau dimasak, ya?"
-SFX: burung hantu, api unggun. Musik paling tegang di sini.
+[12.0-18.0] SCENE 3: Legenda
+Visual: kamar Bimo, Ibu di tepi kasur menyelimuti. Siluet Ambawowo muncul di jendela, mata putih menyala. Bimo menarik selimut sampai hidung.
+Bimo (12.2s): "Bu, kenapa harus pakai sabuk?"
+Ibu (13.8s): "Kalau tidak pakai, Ambawowo akan menculikmu ke hutan."
+Ambawowo (16.2s, mengancam): audio "Ambatukam..." | subtitle: "Aku akan datang..."
+Bimo (17.2s, bisik): "Hii..."
+SFX: petir kecil, musik naik tegang.
 
-[21.0-30.0] SCENE 5: PLOT TWIST
-Visual: layar flash putih 0.2 detik, background berubah oranye hangat. Ambawowo memakai celemek dan topi koki, menyalakan kompor, mengaduk wajan. Menyajikan piring besar berlabel "MBG". Anak-anak melongo, Bimo menyuap satu sendok, mata berbinar. Ambawowo menangis terharu (air mata besar).
-Ambawowo (21.5s, malu-malu): "Maaf ya, Nak. Om nyulik kalian cuma mau masakin makanan spesial... namanya MBG."
-Bimo (27s): "Enak banget!"
-SFX: record scratch saat flash, wajan berdesis, musik berubah jadi ceria.
+[18.0-25.0] SCENE 4: Pelanggaran
+Visual: malam berikutnya, Bimo kepanasan (uap), melepas sabuk, tertidur. Jangkrik berhenti, tirai berkibar. Ambawowo masuk pelan lewat jendela, memasukkan Bimo ke karung, screen shake 0.3s.
+Narator (18.2s): "Tapi malam itu, Bimo kepanasan, dan diam-diam melepas sabuknya."
+Ambawowo (22.0s, berbisik): audio "Ambatukam." | subtitle: "Kena kau."
+Bimo (23.2s): "Hmmpph! Ibuuu!" (teredam)
+Narator (24.0s): "Dan sejak saat itu... Bimo menghilang."
+SFX: klik lepas, jangkrik berhenti mendadak, angin, langkah berat.
 
-[30.0-35.0] SCENE 6: Ending
-Visual: potongan cepat Ambawowo menidurkan anak-anak kembali (tanpa sabuk). Terakhir Bimo di kasur kedip ke kamera dengan sabuk terlepas. Cut ke layar hitam, judul "AMBACITY" putih besar muncul di 33.5s sampai 35.0s.
-Narator (30.3s): "Warga tetap pakai sabuk... tapi anak-anak diam-diam menunggu Ambawowo."
-SFX: klik kedip, musik ceria berhenti di 33.5s.
+[25.0-31.0] SCENE 5: Hutan
+Visual: hutan gelap blocky, kamera dutch angle. Karung dibuka, Bimo melihat 4 anak duduk berjajar di meja panjang, Ambawowo berdiri membelakangi mereka di depan kuali besar.
+Narator (25.2s): "Bimo dibawa jauh ke dalam hutan, dan ternyata bukan dia satu-satunya."
+Rani (27.5s, berbisik): "Sstt, kamu juga lupa pakai sabuk ya?"
+Bimo (28.8s): "I-iya... Kita bakal dimasak ya?"
+Dito (30.0s, gemetar): "Aku belum mau jadi sup..."
+SFX: burung hantu, api unggun, kuali mendidih. Musik paling tegang.
+
+[31.0-41.0] SCENE 6: PLOT TWIST
+Visual: flash putih 0.2s, background jadi oranye hangat. Ambawowo berbalik memakai celemek dan topi koki, menyajikan piring besar berlabel "MBG". Anak-anak melongo. Bimo menyuap satu sendok, matanya berbinar. Ambawowo menangis terharu.
+Narator (31.2s): "Tapi ternyata..."
+Ambawowo (32.0s, malu-malu): audio "Ambatukam... Ambatukam..." | subtitle bertahap: "Maaf ya, Nak." lalu "Om nyulik kalian cuma mau masakin makanan spesial... namanya MBG."
+Rani (36.0s): "Hah? Cuma itu?"
+Bimo (37.2s, mulut penuh): "Enak banget!"
+Dito (38.5s): "Tambah, Om!"
+Ambawowo (39.3s, terharu, suara bergetar): audio "Ambatukam..." | subtitle: "Akhirnya ada yang suka masakan Om..."
+SFX: record scratch saat flash, wajan berdesis, musik jadi ceria.
+
+[41.0-45.0] SCENE 7: Ending
+Visual: potongan cepat Ambawowo mengantar anak-anak pulang dan menidurkan mereka kembali. Terakhir Bimo kedip ke kamera, sabuk terlepas. Cut hitam, judul "BOOLCITY" putih besar muncul di 43.5s sampai 45.0s.
+Narator (41.2s): "Sejak itu, warga tetap memakai sabuk. Tapi diam-diam, anak-anak berharap Ambawowo datang lagi."
+SFX: klik kedip, musik berhenti di 43.5s.
 
 OUTPUT
-- Folder: /audio (mp3 per dialog), /frames, /output/ambacity.mp4
-- Setelah render, verifikasi dengan ffprobe bahwa durasi = 35.0 detik, lalu tampilkan struktur file dan perintah render ulang.
+- Folder: /audio (mp3 per dialog), /frames, /output/boolcity.mp4
+- Subtitle Ambawowo ditampilkan sesuai durasi suara "Ambatukam", bukan menunggu panjang teks subtitle.
+- Setelah render, verifikasi dengan ffprobe bahwa durasi = 45.0 detik, lalu tampilkan struktur file dan perintah render ulang.
