@@ -1,0 +1,363 @@
+PROJECT: GACHA COIN TELEGRAM BOT
+
+Buat sebuah Telegram Bot bernama Gacha Coin menggunakan Rich Message UI dari "api.telegram.core".
+
+Bot harus memiliki tampilan modern, interaktif, rapi, dan mudah digunakan. Utamakan penggunaan Rich Message UI, tombol interaktif, navigasi menu, serta callback agar pengguna tidak perlu mengetik banyak command.
+
+1. SISTEM UTAMA
+
+Gacha Coin adalah bot game ekonomi virtual. Pengguna dapat:
+
+- Mendapatkan Coin.
+- Melakukan Gacha Coin.
+- Mengalami keuntungan atau kerugian Coin.
+- Mengumpulkan Coin.
+- Menukarkan Coin dengan berbagai item.
+- Menggunakan kode Redeem.
+- Melihat profil, saldo, dan riwayat transaksi.
+
+Semua Coin merupakan mata uang virtual di dalam bot dan tidak memiliki nilai uang sungguhan.
+
+2. START DAN REGISTRASI
+
+Command: "/start"
+
+Ketika pengguna pertama kali menggunakan bot:
+
+- Buat akun pengguna secara otomatis.
+- Berikan saldo awal sebesar 5.000 Coin.
+- Simpan Telegram ID, username, saldo, tanggal registrasi, dan statistik pengguna ke database.
+
+Jika pengguna sudah terdaftar, jangan berikan bonus awal lagi.
+
+Tampilkan Rich Message:
+
+🎰 WELCOME TO GACHA COIN
+
+Selamat datang di dunia Gacha Coin!
+
+💰 Saldo: 5.000 Coin
+👤 User: Username
+🆔 ID: Telegram ID
+
+Tombol:
+
+- 🎰 Gacha
+- 💰 Profil
+- 🛒 Tukarkan
+- 🎁 Redeem
+- 📜 Riwayat
+- 🏆 Leaderboard
+- ℹ️ Bantuan
+
+3. SISTEM GACHA COIN
+
+Pengguna menekan tombol Gacha untuk memulai permainan.
+
+Buat sistem hasil gacha yang memiliki beberapa kemungkinan:
+
+- 📈 Profit: Mendapatkan tambahan Coin.
+- 📉 Loss: Kehilangan sebagian Coin.
+- 💥 Critical Profit: Mendapatkan keuntungan besar.
+- 💀 Critical Loss: Kehilangan Coin lebih besar.
+- 💎 Jackpot: Mendapatkan hadiah Coin langka.
+
+Ketentuan:
+
+- Setiap gacha membutuhkan biaya yang dapat dikonfigurasi.
+- Tampilkan saldo sebelum dan sesudah gacha.
+- Tampilkan jumlah Coin yang didapat atau hilang.
+- Gunakan sistem random yang server-side.
+- Jangan sampai saldo menjadi negatif.
+- Semua transaksi harus tercatat di database.
+- Tambahkan cooldown agar tidak terjadi spam.
+- Pastikan probabilitas hasil dapat diatur oleh admin.
+
+Setelah gacha selesai, tampilkan tombol:
+
+- 🔄 Gacha Lagi
+- 🏠 Menu Utama
+- 💰 Cek Saldo
+
+4. SISTEM PROFIL
+
+Command: "/profile"
+
+Tampilkan:
+
+- Username.
+- Telegram ID.
+- Saldo Coin.
+- Total Gacha.
+- Total Profit.
+- Total Loss.
+- Jumlah item yang dimiliki.
+- Tanggal bergabung.
+
+5. SISTEM PENUKARAN ITEM
+
+Menu: 🛒 Tukarkan
+
+Tampilkan daftar item yang tersedia di database.
+
+Setiap item memiliki:
+
+- Nama item.
+- Harga Coin.
+- Media item (foto, video, audio, sticker, atau jenis media Telegram lain yang didukung).
+- Tag database unik.
+
+Ketika pengguna memilih item:
+
+1. Bot menampilkan detail item.
+2. Tampilkan harga.
+3. Tampilkan saldo pengguna.
+4. Tampilkan tombol Konfirmasi Penukaran.
+5. Jika Coin mencukupi, kurangi saldo.
+6. Kirim item kepada pengguna.
+7. Catat transaksi.
+
+Jika Coin tidak mencukupi, tampilkan pesan bahwa saldo tidak cukup.
+
+Pastikan item tidak bisa ditukarkan secara gratis akibat bug atau race condition.
+
+6. SISTEM ADD ITEM
+
+Command admin: "/additem"
+
+Cara penggunaan:
+
+1. Admin mengirim "/additem" dengan reply terhadap sebuah media.
+2. Media yang didukung antara lain foto, video, audio, voice, sticker, animation, dan media Telegram lainnya yang kompatibel.
+3. Jangan menerima teks biasa, dokumen, ZIP, atau file dokumen lainnya.
+4. Bot meminta harga item.
+5. Admin memasukkan harga Coin.
+6. Bot meminta tag item unik untuk database.
+7. Admin memasukkan tag.
+8. Item disimpan ke database.
+9. Bot menampilkan notifikasi bahwa item berhasil ditambahkan.
+
+Tag merupakan identifier database, bukan nama tampilan item.
+
+Simpan:
+
+- Tag.
+- Harga.
+- File ID Telegram.
+- Jenis media.
+- Caption jika ada.
+- Admin pembuat.
+- Waktu pembuatan.
+
+7. SISTEM DELETE ITEM
+
+Command: "/deleteitem"
+
+Admin dapat menghapus item menggunakan tag:
+
+"/deleteitem nametag"
+
+Bot harus:
+
+- Memeriksa apakah tag tersedia.
+- Menampilkan konfirmasi penghapusan.
+- Menghapus item setelah admin menekan tombol konfirmasi.
+- Mencegah penghapusan item yang tidak ditemukan.
+
+8. SISTEM REDEEM CODE
+
+Buat tiga command:
+
+/redeem
+
+Format:
+"/redeem CODEREDEEM"
+
+Pengguna dapat menukarkan kode untuk mendapatkan hadiah.
+
+Jenis hadiah:
+
+- Coin.
+- Item.
+- Bonus lainnya yang dapat dikembangkan.
+
+Ketentuan:
+
+- Kode hanya dapat digunakan sesuai batas penggunaan.
+- Satu pengguna tidak bisa menggunakan kode yang sama berulang kali.
+- Periksa masa berlaku.
+- Catat siapa yang telah menggunakan kode.
+- Berikan notifikasi jika kode tidak valid atau sudah digunakan.
+
+/addredeem
+
+Format:
+"/addredeem CODEREDEEM,1d"
+
+Admin dapat membuat redeem code.
+
+Dukung konfigurasi:
+
+- Durasi kode.
+- Hadiah Coin.
+- Hadiah item.
+- Batas penggunaan.
+- Tanggal kedaluwarsa.
+
+Contoh format:
+"/addredeem BONUS500,coin=500,duration=1d,limit=100"
+
+/deleteredeem
+
+Command:
+"/deleteredeem"
+
+Tampilkan daftar redeem code aktif dalam bentuk tombol.
+
+Admin dapat memilih kode dan menghapusnya setelah konfirmasi.
+
+9. LEADERBOARD
+
+Tampilkan peringkat pengguna berdasarkan:
+
+- Saldo Coin tertinggi.
+- Total profit tertinggi.
+- Jumlah gacha terbanyak.
+
+Tampilkan 10 pengguna teratas.
+
+10. RIWAYAT TRANSAKSI
+
+Pengguna dapat melihat:
+
+- Hasil Gacha.
+- Coin masuk.
+- Coin keluar.
+- Penukaran item.
+- Redeem code.
+- Bonus lainnya.
+
+Gunakan pagination dengan tombol Next dan Previous.
+
+11. ADMIN PANEL
+
+Buat menu khusus admin.
+
+Hanya Telegram ID yang terdaftar sebagai admin yang boleh mengaksesnya.
+
+Fitur:
+
+- 📊 Statistik bot.
+- 💰 Tambah Coin pengguna.
+- 💸 Kurangi Coin pengguna.
+- 👥 Daftar pengguna.
+- 🚫 Ban dan unban pengguna.
+- 🎁 Kelola item.
+- 🎫 Kelola redeem.
+- 🎲 Atur probabilitas gacha.
+- ⚙️ Pengaturan bot.
+- 📢 Broadcast pesan.
+
+Command tambahan:
+
+- "/addcoin USERID JUMLAH"
+- "/removecoin USERID JUMLAH"
+- "/ban USERID"
+- "/unban USERID"
+- "/admin"
+
+Semua aktivitas admin wajib tercatat dalam audit log.
+
+12. RICH MESSAGE UI
+
+WAJIB menggunakan Rich Message UI dari "api.telegram.core".
+
+Ketentuan UI:
+
+- Gunakan Rich Message untuk menu utama dan halaman informasi.
+- Gunakan inline button untuk navigasi.
+- Gunakan callback untuk interaksi.
+- Gunakan pagination untuk daftar panjang.
+- Gunakan tampilan saldo yang mudah dibaca.
+- Gunakan notifikasi yang jelas untuk keberhasilan dan kegagalan.
+- Sediakan tombol kembali ke menu sebelumnya.
+- Hindari mengirim terlalu banyak pesan baru.
+- Edit pesan sebelumnya jika memungkinkan.
+- Pastikan callback lama atau tidak valid ditangani dengan baik.
+
+Desain visual bertema kasino virtual modern, tetapi tetap sederhana, elegan, dan mudah dibaca.
+
+13. DATABASE
+
+Gunakan database persisten.
+
+Buat tabel atau collection:
+
+- users
+- items
+- transactions
+- redeem_codes
+- redeem_claims
+- inventory
+- admins
+- banned_users
+- audit_logs
+- bot_settings
+
+Pastikan:
+
+- Data tidak hilang ketika bot restart.
+- Tidak ada duplikasi akun.
+- Saldo tidak bisa berubah akibat request ganda.
+- Gunakan atomic transaction untuk operasi ekonomi.
+- Validasi semua input pengguna.
+
+14. KEAMANAN DAN OPTIMASI
+
+- Semua command admin harus memiliki autentikasi Telegram ID.
+- Jangan mempercayai data saldo dari callback pengguna.
+- Validasi callback query.
+- Cegah double click dan double claim.
+- Cegah race condition pada saldo.
+- Jangan menyimpan token bot secara hardcode.
+- Gunakan environment variables.
+- Tangani error Telegram API.
+- Buat logging yang informatif.
+- Gunakan struktur kode modular.
+- Pastikan bot tetap stabil saat banyak pengguna aktif.
+
+15. FITUR TAMBAHAN
+
+Tambahkan juga:
+
+- Daily Reward.
+- Daily Streak.
+- Bonus login harian.
+- Achievement.
+- Sistem level pengguna.
+- Notifikasi Jackpot.
+- Maintenance Mode.
+- Pengaturan biaya Gacha.
+- Pengaturan minimum dan maksimum hadiah.
+- Sistem inventory.
+- Sistem transfer Coin antarpengguna dengan batas dan cooldown.
+- Halaman FAQ dan panduan.
+
+16. HASIL AKHIR
+
+Buat project yang benar-benar berfungsi, bukan sekadar contoh atau pseudocode.
+
+Sebelum mulai coding:
+
+1. Periksa dokumentasi "api.telegram.core".
+2. Pastikan cara implementasi Rich Message UI benar.
+3. Gunakan API dan method yang benar-benar tersedia.
+4. Jangan mengarang method atau endpoint.
+5. Buat struktur folder yang rapi.
+6. Buat seluruh file yang dibutuhkan.
+7. Sertakan konfigurasi ".env.example".
+8. Sertakan petunjuk instalasi dan menjalankan bot.
+
+Jika ada fitur yang tidak didukung API, jelaskan keterbatasannya dan gunakan alternatif yang kompatibel.
+
+Prioritas utama: Bot harus stabil, sistem ekonomi aman, semua fitur berfungsi, dan Rich Message UI benar-benar digunakan.
